@@ -4,8 +4,6 @@ import sys
 #import pandas as pd
 
 app = Flask(__name__)
-<<<<<<< HEAD
-=======
 
 @app.route("/")  #บอกว่าเรียกใช้ web ไหน
 def helloworld():
@@ -18,4 +16,3 @@ def helloKKU():
 
 if __name__ == "__main__":   # run code 
     app.run(host='0.0.0.0',debug=True,port=5002)#host='localhost' = run on internet ,port=5002
->>>>>>> 8e2a700 (newFirstflask)
