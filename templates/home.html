@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}CV{% endblock %}
+{% block content %}
+<main class="layout layout--single">
+  <section class="card">
+    <h1>เลือกดู CV</h1>
+    <ul class="plain">
+      {% for p in profiles %}
+      <li class="person">
+        <span class="avatar avatar--sm" aria-hidden="true">{{ p.initials }}</span>
+        <div><a href="{{ p.route }}"><strong>{{ p.name }}</strong></a>
+        <p class="muted small">{{ p.headline.split("|")[0] }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+{% endblock %}

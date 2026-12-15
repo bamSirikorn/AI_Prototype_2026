@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}ไม่พบหน้านี้{% endblock %}
+{% block content %}
+<main class="layout layout--single">
+  <section class="card">
+    <h1>ไม่พบหน้านี้</h1>
+    <p class="muted">ตรวจสอบลิงก์อีกครั้ง หรือกลับไปเลือกโปรไฟล์จากหน้าแรก</p>
+    <a class="btn btn--primary" href="{{ url_for('home') }}">กลับหน้าแรก</a>
+  </section>
+</main>
+{% endblock %}

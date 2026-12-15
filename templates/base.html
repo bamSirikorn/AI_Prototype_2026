@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CV{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="{{ url_for('home') }}" aria-label="หน้าแรก">CV</a>
+      <label class="search">
+        <span class="visually-hidden">ค้นหา</span>
+        <input type="search" id="search" placeholder="ค้นหาในโปรไฟล์ เช่น ทักษะ ประสบการณ์">
+      </label>
+      <nav class="topnav" aria-label="เมนูหลัก">
+        <a href="{{ url_for('home') }}">หน้าแรก</a>
+        <a href="{{ url_for('sirikorn_cv') }}">Sirikorn</a>
+        <a href="{{ url_for('woraphon_cv') }}">Woraphon</a>
+      </nav>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

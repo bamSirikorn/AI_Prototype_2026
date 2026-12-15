@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} – CV{% endblock %}
+
+{% block content %}
+<main class="layout">
+  <div class="col-main">
+
+    <section class="card profile">
+      <div class="profile__banner" style="background: {{ p.banner }}"></div>
+      <div class="profile__body">
+        <div class="avatar" aria-hidden="true">{{ p.initials }}</div>
+        <div class="profile__grid">
+          <div>
+            <h1 class="profile__name">{{ p.name }}</h1>
+            <p class="profile__headline">{{ p.headline }}</p>
+            <p class="muted">
+              {{ p.location }} ·
+              <button class="link" type="button" data-open="contact-modal">ข้อมูลติดต่อ</button>
+            </p>
+            <p class="muted"><strong>{{ p.connections }}</strong> การเชื่อมต่อ · <strong>{{ "{:,}".format(p.followers) }}</strong> ผู้ติดตาม</p>
+          </div>
+          <ul class="affiliations">
+            <li><span class="badge">{{ p.company[0] }}</span>{{ p.company }}</li>
+            <li><span class="badge badge--alt">{{ p.school[0] }}</span>{{ p.school }}</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" id="connect-btn" type="button">เชื่อมต่อ</button>
+          <button class="btn btn--outline" type="button" data-open="contact-modal">ส่งข้อความ</button>
+          <button class="btn btn--ghost" type="button" id="print-btn">บันทึกเป็น PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card searchable">
+      <h2>ข้อมูลเบื้องต้น</h2>
+      <div class="about" id="about">
+        {% for para in p.about.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
+      </div>
+      <button class="link" type="button" id="about-toggle" hidden>…ดูเพิ่มเติม</button>
+    </section>
+
+    <section class="card searchable">
+      <h2>ประสบการณ์</h2>
+      <ul class="timeline">
+        {% for e in p.experience %}
+        <li class="timeline__item">
+          <span class="badge badge--lg">{{ e.company[0] }}</span>
+          <div>
+            <h3>{{ e.title }}</h3>
+            <p>{{ e.company }} · {{ e.type }}</p>
+            <p class="muted">{{ e.period }} · {{ e.place }}</p>
+            <ul class="bullets">
+              {% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}
+            </ul>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="card searchable">
+      <h2>การศึกษา</h2>
+      <ul class="timeline">
+        {% for ed in p.education %}
+        <li class="timeline__item">
+          <span class="badge badge--lg badge--alt">{{ ed.school[0] }}</span>
+          <div>
+            <h3>{{ ed.school }}</h3>
+            <p>{{ ed.degree }}</p>
+            <p class="muted">{{ ed.period }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="card searchable">
+      <h2>ทักษะ</h2>
+      <ul class="skills">
+        {% for s in p.skills %}
+        <li class="skill">
+          <span>{{ s }}</span>
+          <button class="endorse" type="button" aria-pressed="false" data-count="0">รับรองทักษะ</button>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <aside class="col-side">
+    <section class="card">
+      <h2 class="h-small">ภาษาของโปรไฟล์</h2>
+      <ul class="plain">
+        {% for lang, level in p.languages %}
+        <li><strong>{{ lang }}</strong><br><span class="muted">{{ level }}</span></li>
+        {% endfor %}
+      </ul>
+      <hr>
+      <h2 class="h-small">URL โปรไฟล์สาธารณะ</h2>
+      <p class="muted" id="public-url"></p>
+      <button class="link" type="button" id="copy-url">คัดลอกลิงก์</button>
+    </section>
+
+    <section class="card">
+      <h2 class="h-small">โปรไฟล์อื่น</h2>
+      <ul class="plain">
+        {% for o in others %}
+        <li class="person">
+          <span class="avatar avatar--sm" aria-hidden="true">{{ o.initials }}</span>
+          <div>
+            <a href="{{ o.route }}"><strong>{{ o.name }}</strong></a>
+            <p class="muted small">{{ o.headline.split("|")[0] }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<dialog id="contact-modal" class="modal">
+  <div class="modal__head">
+    <h2>{{ p.name }}</h2>
+    <button class="icon-btn" type="button" data-close aria-label="ปิด">×</button>
+  </div>
+  <h3>ข้อมูลติดต่อ</h3>
+  <ul class="plain">
+    <li>อีเมล<br><a href="mailto:{{ p.contact.email }}">{{ p.contact.email }}</a></li>
+    <li>โทรศัพท์<br>{{ p.contact.phone }}</li>
+    <li>เว็บไซต์<br><a href="{{ p.contact.website }}" target="_blank" rel="noopener">{{ p.contact.website }}</a></li>
+  </ul>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+{% endblock %}
