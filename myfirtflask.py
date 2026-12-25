@@ -103,7 +103,13 @@ CV_DATA = {
 @app.route("/sirikornCV")
 def sirikornCV():
     return render_template("sirikornCV.html", cv=CV_DATA)
-
+#ตามอาจารย์ให้สร้าง route /receive_get เพื่อรับข้อมูลจาก GET request และแสดงผลใน console
+@app.route('/receive_get', methods=['GET'])
+def web_service_API_GET():
+    msg = request.args.get('msg')
+    name = request.args.get('name')
+    print(f'the input message from GET is {msg} from {name}.')
+    return f'{msg} from {name} received !'
 
 @app.route("/sirikornCV/api")          # ส่งข้อมูล CV เป็น JSON (ให้ JavaScript หรือโปรแกรมอื่นเรียกใช้ได้)
 def sirikornCV_api():
